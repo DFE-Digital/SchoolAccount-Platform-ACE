@@ -1,3 +1,5 @@
+subscription_id = "528c79a3-9423-4a8a-8b24-adb22c357fdb"
+
 location = "uksouth"
 
 resource_group_name = "s268d01rg-uks-sa-ace"
