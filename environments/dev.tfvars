@@ -22,8 +22,6 @@ diagnostic_log_categories = [
   "ContainerAppHTTPLogs",
 ]
 
-application_insights_name = "s268d01appi-sa-shared"
-
 vnet_name = "s268d01-uks-core-vn-01"
 
 ace_subnet_name = "s268d01-uks-ace-sn-01"
