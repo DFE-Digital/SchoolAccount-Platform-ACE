@@ -59,9 +59,26 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # A saved plan holds a full copy of the state, sensitive values included.
+      # This repo is public, so only the encrypted plan is uploaded.
+      # TFPLAN_PASSPHRASE is an environment secret, so only jobs that pass the
+      # environment's branch policy can read it, and each environment has its own.
+      - name: Encrypt Plan
+        env:
+          TFPLAN_PASSPHRASE: ${{ secrets.TFPLAN_PASSPHRASE }}
+        run: |
+          if [ -z "$TFPLAN_PASSPHRASE" ]; then
+            echo "::error::TFPLAN_PASSPHRASE is not set for the ${{ inputs.environment }} environment."
+            exit 1
+          fi
+          printf '%s' "$TFPLAN_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+            --symmetric --cipher-algo AES256 --output tfplan.gpg tfplan
+          rm tfplan
+
       - name: Upload Plan
         uses: actions/upload-artifact@v7
         with:
           name: tfplan-${{ inputs.environment }}
-          path: tfplan
+          path: tfplan.gpg
+          if-no-files-found: error
           retention-days: 1
