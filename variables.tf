@@ -1,3 +1,24 @@
+variable "subscription_id" {
+  description = <<-EOT
+    Azure subscription the resources are created in.
+
+    Each environment has its own subscription, and that boundary is what
+    separates the environments. This is deliberately required with no default:
+    left unset, the provider silently falls back to whatever subscription the
+    deploying credential happens to default to, which means a "prod" run can
+    write state to prod while creating resources in dev.
+
+    Set per environment in environments/<env>.tfvars.
+  EOT
+
+  type = string
+
+  validation {
+    condition     = can(regex("^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$", var.subscription_id))
+    error_message = "subscription_id must be a subscription GUID — check environments/<env>.tfvars is filled in."
+  }
+}
+
 variable "location" {
   description = "Azure region"
   type        = string
