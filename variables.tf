@@ -33,11 +33,6 @@ variable "log_analytics_workspace_name" {
   type        = string
 }
 
-variable "application_insights_name" {
-  description = "Name of the existing shared Application Insights instance"
-  type        = string
-}
-
 variable "vnet_name" {
   description = "Name of the existing core Virtual Network"
   type        = string
